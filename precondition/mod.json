@@ -1,0 +1,28 @@
+{
+  "id": "quick-precondition",
+  "name": "Precondition toggle",
+  "version": "1.2.1",
+  "hmgapi": ">=1.1.0",
+  "authors": ["Adi Perets"],
+  "license": "AGPL-3.0",
+  "description": "The button half of preconditioning: on or off, in one press. Companion to the Precondition app (the TUNE knob, schedules and its settings screen) — install that app for those, or use this alone from a button. Needs HMG-API 1.1.0+.",
+  "apps": [
+    { "apk": "app/QuickPrecondition.apk", "package": "com.adiprehets.quickprecondition" }
+  ],
+  "provides": {
+    "launcher": [
+      {
+        "package": "com.adiprehets.quickprecondition",
+        "class": ".Toggle",
+        "icon": "tile/icon.png",
+        "icon_night": "tile/icon_night.png",
+        "icon_disabled": "tile/icon_disabled.png",
+        "icon_disabled_night": "tile/icon_disabled_night.png"
+      }
+    ]
+  },
+  "vehicle": {
+    "read": ["conditioning.state", "hv.soc", "hv.battery_temp_min"],
+    "commands": ["conditioning"]
+  }
+}
