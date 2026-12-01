@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.adiprehets.quickprecondition">
+    <!-- No permissions: everything goes through HMG-API's client, which is the mod's own socket. -->
+    <application
+        android:icon="@drawable/ic"
+        android:label="@string/app_name"
+        android:allowBackup="false">
+        <!-- MAIN without LAUNCHER: a remapper lists exported MAIN activities, and the car's
+             own app menu doesn't get an icon. -->
+        <activity
+            android:name=".Toggle"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
