@@ -1,0 +1,28 @@
+{
+  "id": "quick-chargeport",
+  "name": "Charge port toggle",
+  "version": "1.2.1",
+  "hmgapi": ">=1.1.0",
+  "authors": ["Adi Perets"],
+  "license": "AGPL-3.0",
+  "description": "The charge port door, open or closed, from a button or a home screen icon. Standalone: no other app, no root. Refuses to move unless the car is in P, and says what it did and why. Replaces the older Charge Port Button package. Needs HMG-API 1.1.0+.",
+  "apps": [
+    { "apk": "app/QuickChargePort.apk", "package": "com.adiprehets.quickchargeport" }
+  ],
+  "provides": {
+    "launcher": [
+      {
+        "package": "com.adiprehets.quickchargeport",
+        "class": ".Toggle",
+        "icon": "tile/icon.png",
+        "icon_night": "tile/icon_night.png",
+        "icon_disabled": "tile/icon_disabled.png",
+        "icon_disabled_night": "tile/icon_disabled_night.png"
+      }
+    ]
+  },
+  "vehicle": {
+    "read": ["charging", "gear.park"],
+    "commands": ["charge_door"]
+  }
+}
